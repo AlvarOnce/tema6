@@ -24,6 +24,7 @@
     <ProjectGuid>{91d70017-83c1-4afd-b9c9-2d2fbd4830ac}</ProjectGuid>
     <RootNamespace>figuraCuadrado</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>1figuraCuadrado</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
