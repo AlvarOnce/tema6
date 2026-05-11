@@ -7,6 +7,10 @@ protected:
 	float alzada_ = 60.0f; //en centímetros
 
 public:
+	Perro() = default;
+	Perro(float alzada) : alzada_(alzada) {}
+	virtual ~Perro() = default; // destructor virtual para permitir la destrucción adecuada de objetos derivados
+
 	void muerde() const	{
 		cout << "muerdo como perro" << endl;
 	}
@@ -16,7 +20,7 @@ public:
 	}
 
 	virtual std::ostream& print(std::ostream& os) const {
-		os << "Perro";
+		os << "alzada: " << alzada_;
 		return os;
 	}
 };
@@ -24,6 +28,10 @@ public:
 class Boxer : public Perro {
 
 public:
+	Boxer() = default;
+	Boxer(float alzada) : Perro(alzada) {} // constructor que inicializa alzada_ a través del constructor de Perro
+	~Boxer() = default;
+
 	using Perro::muerde; // hace visible el método muerde() de perro
 
 	// oculta todos los métodos "muerde" de perro, aunque tenga distinta firma
@@ -35,7 +43,7 @@ public:
 	//obrecargue el operador inserción(<< ) de manera apropiada para la herencia
 	//boxerperro, aprovechando el enlace dinámico.
 	std::ostream& print(std::ostream& os) const override {
-		os << "Boxer";
+		os << "boxer con alzada: " << alzada_;
 		return os;
 	}
 };
@@ -54,4 +62,10 @@ int main()
 
 	cout << miperro << endl; // Perro
 	cout << miboxer << endl; // Boxer
+
+	Perro perro1(50.0f);
+	Boxer boxer1(55.0f);
+
+	cout << perro1 << endl; // Perro con alzada: 50.0
+	cout << boxer1 << endl; // Boxer con alzada: 55.0
 }

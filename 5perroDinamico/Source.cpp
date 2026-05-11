@@ -16,7 +16,6 @@ public:
 int main() {
 	//perro p; // ¡INCORRECTO! 
 	perro* ptr = new boxer;
-	ptr-> muerde(); // muerde como un boxer
-	// vinculo dinamico
+	ptr-> muerde(); // muerde como un boxer (vinculo dinamico)
 	delete ptr;
 }
