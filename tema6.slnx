@@ -7,6 +7,7 @@
   <Project Path="4poligono/4poligono.vcxproj" Id="cda67b02-0f26-456b-be81-49fc4790cfc2" />
   <Project Path="5perroDinamico/5perroDinamico.vcxproj" Id="8db31d78-3b16-4681-b91f-4b703f6bb10c" />
   <Project Path="6fibonacci/6fibonacci.vcxproj" Id="f84fb5ed-4152-4520-a570-6385eb208b5d" />
+  <Project Path="7tareaPrincipal/7tareaPrincipal.vcxproj" Id="b5e35efe-aeea-4d8f-b553-c2aca8e18cf6" />
   <Project Path="figuraCuadrado/figuraCuadrado.vcxproj" Id="91d70017-83c1-4afd-b9c9-2d2fbd4830ac" />
   <Project Path="magoGerrero/magoGerrero.vcxproj" Id="1e77a099-8a1e-4aa9-98a9-9638d837e403" />
 </Solution>

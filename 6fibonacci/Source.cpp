@@ -30,6 +30,8 @@ using std::endl;
 
 class Ifibo {
 public:
+	virtual ~Ifibo() = default; // destructor virtual para permitir la destrucción adecuada de objetos derivados
+
 	virtual int fibo(int n) const = 0; // método puro, hace que la clase sea abstracta
 };
 
@@ -43,6 +45,38 @@ class Algoritmo {
 	private:
 		const Ifibo* pIf_;
 };
+
+
+/// Usando punteros
+//class FiboFunctor { // un functor es un objeto que se comporta como una función, es decir, que puede ser llamado con la sintaxis de función.
+//	const Ifibo* pIf_;
+//	public:
+//	FiboFunctor(const Ifibo* pIf) : pIf_(pIf) {}
+//
+//	int operator()(int n) const {
+//		return pIf_->fibo(n);
+//	}
+//};
+
+/// Usando referencias
+//class FiboFunctor { // un functor es un objeto que se comporta como una función, es decir, que puede ser llamado con la sintaxis de función.
+//	const Ifibo& pIf_;
+//
+//	public:
+//	FiboFunctor(const Ifibo& pIf) : pIf_(pIf) {}
+//	int operator()(int n) const {
+//		return pIf_.fibo(n);
+//	}
+//};
+
+/// Usando directamente los objetos sin necesidad de crear variables intermedias
+class FiboCalculator {
+public:
+	int operator()(int n, const Ifibo& fiboImpl) const {
+		return fiboImpl.fibo(n);
+	}
+};
+
 
 /**
  * @brief Calcula iterativamente el término n-ésimo de Fibonacci.
@@ -58,7 +92,7 @@ class Algoritmo {
  * Esta implementación tiene complejidad temporal lineal
  * y complejidad espacial constante.
  */
-class FiboA : public Ifibo {
+class FiboIter : public Ifibo {
 public:
 	int fibo(int n) const override {
 		if (n <= 1) return n;
@@ -82,7 +116,7 @@ public:
  * @note
  * Esta implementación tiene complejidad exponencial.
  */
-class FiboB : public Ifibo {
+class FiboRecur : public Ifibo {
 public:
 	int fibo(int n) const override {
 		int a = 0;
@@ -104,7 +138,7 @@ public:
 
 void main() {
 
-	Ifibo* pIf = new FiboA; // algoritmo A
+	Ifibo* pIf = new FiboIter; // algoritmo A
 
 	Algoritmo alg(pIf); // se pasa el interfaz
 
@@ -114,4 +148,25 @@ void main() {
 	cout << sol << endl; // 55
 
 	delete pIf;
+
+	/// Usando punteros
+	//FiboFunctor fc_iter(new FiboIter); // se pasa el interfaz al functor
+	//FiboFunctor fc_recur(new FiboRecur); // se pasa el interfaz al functor
+
+	/// Usando referencias
+	//FiboIter fiboIter; // se crea un objeto de la clase FiboIter
+	//FiboRecur fiboRecur; // se crea un objeto de la clase FiboRecur	
+	//FiboFunctor fc_iter(fiboIter); // se pasa el interfaz al functor
+	//FiboFunctor fc_recur(fiboRecur); // se pasa el interfaz al functor
+
+	//FiboIter fiboIter; // se crea un objeto de la clase FiboIter
+	//FiboRecur fiboRecur; // se crea un objeto de la clase FiboRecur
+
+	//cout << "Iterativo: " << FiboCalculator{}(10, fiboIter) << endl; // 55
+	//cout << "Recursivo: " << FiboCalculator{}(10, fiboRecur) << endl; // 55
+
+	// usando directamente los objetos sin necesidad de crear variables intermedias
+	cout << "Iterativo: " << FiboCalculator{}(10, FiboIter{}) << endl; // 55
+	cout << "Recursivo: " << FiboCalculator{}(10, FiboRecur{}) << endl; // 55
+	//FiboIter es un objeto temporal que se crea en la llamada a FiboCalculator{}(10, FiboIter{}) y se destruye al finalizar la expresión. Lo mismo ocurre con FiboRecur.
 }

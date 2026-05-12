@@ -1,12 +1,12 @@
 #include <iostream>
 
-class perro { // clase abstracta
+class Perro { // clase abstracta
 public:
 	virtual void muerde() const = 0; // metodo virtual puro
-	virtual ~perro() {}
+	virtual ~Perro() {}
 };
 
-class boxer : public perro { // clase no abstracta
+class Boxer : public Perro { // clase no abstracta
 public:
 	void muerde() const override { 
 		std::cout << "muerdo como un boxer" << std::endl;
@@ -14,8 +14,8 @@ public:
 };
 
 int main() {
-	//perro p; // ¡INCORRECTO! 
-	perro* ptr = new boxer;
+	//Perro p; // ¡INCORRECTO! 
+	Perro* ptr = new Boxer;
 	ptr-> muerde(); // muerde como un boxer (vinculo dinamico)
 	delete ptr;
 }
